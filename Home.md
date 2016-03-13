@@ -3,3 +3,54 @@
 The general purpose of this tool is generate a attractive look report to test results and make easier to detect what test are failed and why.
 Is based in surefire maven reports, that generates a html report but totally unstyled and old-fashioned html, thatst he origin of this tool.
 
+### Usage of plugin
+This plugin and dependency jars are in a public nexus repository but not in maven central.
+For use this plugin in our project we have to add some configuration in pom.xml:
+
+First of all, include in our pom.xml the plugin repository path: 
+
+```xml
+<pluginRepositories>
+     <pluginRepository>
+         <id>shoe011</id>
+         <url>http://nexus-shoe011.rhcloud.com/nexus/content/repositories/shoe011</url>
+     </pluginRepository>
+</pluginRepositories>
+```
+
+After include the plugin repository, we have to configure build section:
+
+```xml
+<!-- maven-surefire-plugin configuration,we must ignore faliures -->
+<plugin>
+	    <artifactId>maven-surefire-plugin</artifactId>
+	    <version>2.11</version>
+	    <configuration>
+	        <testFailureIgnore>true</testFailureIgnore>
+	    </configuration>
+	</plugin>
+<!-- ShReports configuration.Parameter ignoreFailures breaks or not the build if there are failures -->
+<plugin>
+       	<groupId>com.sh</groupId>
+	<artifactId>shReports-maven-plugin</artifactId>
+	<version>1.0.0</version>
+	<executions>
+		<execution>
+			<phase>test</phase>
+			<goals>
+			    <goal>sh-report</goal>
+			</goals>				
+  		</execution>
+  	</executions>  	
+ 	<configuration>
+  		<ignoreFailures>false</ignoreFailures>
+  	</configuration>	
+  	<dependencies>
+  		<dependency>
+	  		<groupId>com.sh</groupId>
+	  		<artifactId>report-junit</artifactId>
+	  		<version>1.0.4</version>
+		</dependency>
+  	</dependencies>
+</plugin>
+```
