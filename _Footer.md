@@ -1,0 +1,1 @@
+shReports test plugin maven: generate a rich html test result reports.
