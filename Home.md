@@ -57,4 +57,5 @@ if there are failures -->
 ```
 > Note: We must ignore failures in surefire,otherwise shReports plugin don't execute, instead we can activate or deactivate this function with `ignoreFailures` parameter,that is a boolean for break or not the build if not all test are ok.
 
-![tree](https://goo.gl/photos/meAvriSdjTQpNdAd7)
+This is all files that generate the plugin:
+![Tree](http://s20.postimg.org/aqnsqc20d/Generated_Files.png)
