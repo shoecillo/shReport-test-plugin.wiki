@@ -54,3 +54,4 @@ After include the plugin repository, we have to configure build section:
   	</dependencies>
 </plugin>
 ```
+> Note: We must ignore failures in surefire,otherwise shReports plugin don't execute, instead we can activate or deactivate this function with `ignoreFailures` parameter,that is a boolean for break or not the build if not all test are ok.
