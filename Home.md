@@ -29,7 +29,8 @@ After include the plugin repository, we have to configure build section:
 	        <testFailureIgnore>true</testFailureIgnore>
 	    </configuration>
 	</plugin>
-<!-- ShReports configuration.Parameter ignoreFailures breaks or not the build if there are failures -->
+<!-- ShReports configuration.Parameter ignoreFailures breaks or not the build 
+if there are failures -->
 <plugin>
        	<groupId>com.sh</groupId>
 	<artifactId>shReports-maven-plugin</artifactId>
@@ -55,3 +56,5 @@ After include the plugin repository, we have to configure build section:
 </plugin>
 ```
 > Note: We must ignore failures in surefire,otherwise shReports plugin don't execute, instead we can activate or deactivate this function with `ignoreFailures` parameter,that is a boolean for break or not the build if not all test are ok.
+
+![tree](https://goo.gl/photos/meAvriSdjTQpNdAd7)
