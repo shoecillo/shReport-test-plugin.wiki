@@ -1,7 +1,8 @@
 ### Welcome to the shReport-test-plugin documentation.
 
 The general purpose of this tool is generate a attractive look report to test results and make easier to detect what test are failed and why.
-Is based in surefire maven reports, that generates a html report but totally unstyled and old-fashioned html, thatst he origin of this tool.
+Is based in surefire maven reports, that generates a html report but totally unstyled and old-fashioned html, that's the origin of this tool.
+It's all based in translate the surfire xml result to json objects that html can understand and format in pretty-html reports using `bootstrap`and `jQuery`for interact with report.  
 
 ### Usage of plugin
 This plugin and dependency jars are in a public nexus repository but not in maven central.
@@ -57,5 +58,6 @@ if there are failures -->
 ```
 > Note: We must ignore failures in surefire,otherwise shReports plugin don't execute, instead we can activate or deactivate this function with `ignoreFailures` parameter,that is a boolean for break or not the build if not all test are ok.
 
-This is all files that generate the plugin:
+This is all files that generate the plugin.Generates zip with all site folder:
+
 ![Tree](http://s20.postimg.org/aqnsqc20d/Generated_Files.png)
